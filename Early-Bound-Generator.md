@@ -78,6 +78,8 @@ Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
  * Allows for the ability to specify OptionSets to not generate
 * Create One File Per Option Set
  * Specifies that each OptionSet will be created in it's own file
+* Prefix For Invalid Names
+ * Specifies the prefix that should be used when an Option Set's enum value would result in an invalid C# Enum value, i.e. "1st". -> "_1st"
 
 **Actions Tab**
 * Actions To Skip
