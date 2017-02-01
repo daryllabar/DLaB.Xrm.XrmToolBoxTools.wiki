@@ -86,3 +86,14 @@ Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
  * Allows for the ability to specify Actions to not generate
 * Create One File Per Action
  * Specifies that each Action will be created in it's own file
+
+**Settings Path - INFO HERE FOR SAVING SETTINGS FOR LATER USE**
+*If you want to save your settings., i.e. filtered setting for example.  Do the following:
+*1) Set all your settings.
+*2) Navigate to the location in Settings Path.
+*3) Copy the .xml (DLaB.EarlyBoundGenerator.DefaultSettings.xml) file from this location to the location you want to back it up to.  For instance TFS.
+* Why would we want to do this?  If you are on a development team it will speed up development by not needing to set these values every time you need to generate an updated early bound entity classes.  Also if you filter out the same entities for each of your deployments (i.e. different clients).  You can use the same settings .xml, so you don't have to redo the "Entities To Skip" and setup all the settings. Also you can create a template as a starting point when settings up a new client.  This greatly speeds things up.
+*To apply your saved settings do this:
+*1) Navigate to your saved settings .xml.
+*2) Copy it to %appdata%\Roaming\MscrmTools\XrmToolBox\Settings\ 
+-OR- *Change settings path to point to the settings .xml file you have saved.
