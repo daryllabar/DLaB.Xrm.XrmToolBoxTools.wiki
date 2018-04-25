@@ -13,9 +13,11 @@ Automatic the Attribute Manager will attempting to cast the current value type t
 
 So in the example case of Countries:
 
+```
 Canada, 1
 United States, 2
 USA, 2
 US, 2
+```
 
 Each time a value is found in the text field, it will search for the value in the mapping file, and use that value in stead.
