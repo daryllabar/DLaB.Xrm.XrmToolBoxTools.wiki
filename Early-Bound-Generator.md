@@ -3,7 +3,7 @@ This plugin extends and automates the creation of Early Bound Xrm classes.
 
 Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
 
-### Early Bound Generator Features:
+## Early Bound Generator Features:
 
 * Generates Enums for the OptionSet
  * This is the same basic feature that's included as a part of the SDK.
@@ -32,11 +32,11 @@ Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
  * When the tool is run, it populates the config file for the CrmSvcUtil.exe with the settings selected, and outputs the command line used.  As long as the config file and required dlls are in the same folder as the CrmSvcUtil.exe specified in the command line, the command line can be called directly from a build.  The UI would only be needed in this case to tweak the settings if required.
  
 
-### Main Screen
+## Main Screen
 
- ![Early Bound Generator Main Screen](http://download-codeplex.sec.s-msft.com/Download?ProjectName=xrmearlyboundgenerator&DownloadId=1374859)
+ ![Early Bound Generator Main Screen](https://lh3.googleusercontent.com/9BLj-FifQ1DadF1nSLqXOHyqaunF_ZZRTFL3e8Q5gAVnb8Isk9tHmtKP-W_ILwC5-EnUhuz32jbtwP2x7r7y=w1920-h949-rw)
 
-### Configuration Options:
+## Configuration Options:
 
 **Main Settings Section**
 * Include Command Line In Output
@@ -87,13 +87,15 @@ Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
 * Create One File Per Action
  * Specifies that each Action will be created in it's own file
 
-**Settings Path - INFO HERE FOR SAVING SETTINGS FOR LATER USE**
-*If you want to save your settings., i.e. filtered setting for example.  Do the following:
-*1) Set all your settings.
-*2) Navigate to the location in Settings Path.
-*3) Copy the .xml (DLaB.EarlyBoundGenerator.DefaultSettings.xml) file from this location to the location you want to back it up to.  For instance TFS.
-* Why would we want to do this?  If you are on a development team it will speed up development by not needing to set these values every time you need to generate an updated early bound entity classes.  Also if you filter out the same entities for each of your deployments (i.e. different clients).  You can use the same settings .xml, so you don't have to redo the "Entities To Skip" and setup all the settings. Also you can create a template as a starting point when settings up a new client.  This greatly speeds things up.
-*To apply your saved settings do this:
-*1) Navigate to your saved settings .xml.
-*2) Copy it to %appdata%\Roaming\MscrmTools\XrmToolBox\Settings\ 
--OR- *Change settings path to point to the settings .xml file you have saved.
+## Settings Path - INFO HERE FOR SAVING SETTINGS FOR LATER USE
+If you want to save your settings., i.e. filtered setting for example.  Do the following:
+1) Set all your settings.
+2) Navigate to the location in Settings Path.
+3) Copy the .xml (DLaB.EarlyBoundGenerator.DefaultSettings.xml) file from this location to the location you want to back it up to.  For instance TFS.
+
+### Why would we want to do this?  
+If you are on a development team it will speed up development by not needing to set these values every time you need to generate an updated early bound entity classes.  Also if you filter out the same entities for each of your deployments (i.e. different clients).  You can use the same settings .xml, so you don't have to redo the "Entities To Skip" and setup all the settings. Also you can create a template as a starting point when settings up a new client.  This greatly speeds things up.
+To apply your saved settings do this:
+1) Navigate to your saved settings .xml.
+2) Copy it to %appdata%\Roaming\MscrmTools\XrmToolBox\Settings\ 
+-OR- Change settings path to point to the settings .xml file you have saved.
