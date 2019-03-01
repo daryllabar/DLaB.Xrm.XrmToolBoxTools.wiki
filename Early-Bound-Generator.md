@@ -3,6 +3,29 @@ This plugin extends and automates the creation of Early Bound Xrm classes.
 
 Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
 
+## PowerShell Command
+If you need to run this as a part of your build, use this PowerShell script:
+```
+param(
+   [string]$crmServerUrl,
+    [string]$targetDir,
+   [string]$toolsDir
+)
+
+$arguments=@("/url:`"$crmServerUrl`"",
+"/namespace:`"Scam.Xrm.EntityWrappers`"",
+"/out:`"$targetDir\CrmServiceContext.cs`"",
+"/servicecontextname:`"CrmServiceContext`"",
+"/codecustomization:`"DLaB.CrmSvcUtilExtensions.Entity.CustomizeCodeDomService,DLaB.CrmSvcUtilExtensions`"",
+"/codegenerationservice:`"DLaB.CrmSvcUtilExtensions.Entity.CustomCodeGenerationService,DLaB.CrmSvcUtilExtensions`"",
+"/codewriterfilter:`"DLaB.CrmSvcUtilExtensions.Entity.CodeWriterFilterService,DLaB.CrmSvcUtilExtensions`"",
+"/namingservice:`"DLaB.CrmSvcUtilExtensions.NamingService,DLaB.CrmSvcUtilExtensions`"",
+"/metadataproviderservice:`"DLaB.CrmSvcUtilExtensions.Entity.MetadataProviderService,DLaB.CrmSvcUtilExtensions`""
+)
+
+Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -ArgumentList $arguments -Wait
+```
+
 ## Early Bound Generator Features:
 
 * Generates Enums for the OptionSet
