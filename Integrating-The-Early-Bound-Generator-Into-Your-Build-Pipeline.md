@@ -12,13 +12,13 @@
     2. Run the Early Bound Generator in the XrmToolBox, connecting to the dev org and selecting the settings file from the source control folder from 1.i.  The Early Bound Generator will tie the generator setting to each org, so if you have multiple clients, each client can have different settings.
     3. Configuring the settings however you'd like until you're satisfied.  Be sure to have the output paths be relative paths, relative to the location of the settings.xml file. from 1.i.  
     4. Generate all entities/actions/option sets.  Verify the output is correct and that the entities/project files in your VS solution have been correctly updated.
-    5. Close the Early Bound Generator plugin to save the settings to your .xml file. 
+    5. **Important** Close the Early Bound Generator in XrmToolbox to save the settings to your .xml file. 
 2. Communicate to the Team these steps for how to generate the files.
     1. Always get the latest version of the settings.xml from 1.i before opening the Early Bound Generator.
     2. Connect to the dev org from which entities should be generated from.  Double check that the settings file is the correct file from source control.
     3. Tweak any settings as needed (add a new entity/action to the white list, etc).
     4. Generate all.
-    5. Close the Early Bound Generator and check in the changes.
+    5. **Close the Early Bound Generator** and check in the changes.
     6. Enjoy an early bound world!
 
 ## Recommendation for Auto "Pipeline" Generation.
