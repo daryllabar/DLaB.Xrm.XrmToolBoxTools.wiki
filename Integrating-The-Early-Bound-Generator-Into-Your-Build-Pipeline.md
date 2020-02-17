@@ -24,6 +24,8 @@
 ## Recommendation for Auto "Pipeline" Generation.
 Follow the steps from the Recommendation for Manual Generation in a "Team Safe" way section above, except that the location of the CrmSvcUtil folder should be moved to a folder in source control (Or you can use the EBG.API Nuget file if you can't bring yourself to check in dlls and an exe into source control.  You'll need to copy over the CrmSvcUtil.exe.config file if you do this though as a part of your build process, once the nuget file is downloaded, but before the files are generated).  Then your build process will need to run the command lines that are normally ran by the GUI, or you can use the powershell method below.
 
+Any future configurations can be made directly to the CrmSvcUtil.exe.config, or via the GUI by running the tool once after making the desired updates.
+
 ## PowerShell Command
 If you need to run this as a part of your build, use this PowerShell script:
 ```
