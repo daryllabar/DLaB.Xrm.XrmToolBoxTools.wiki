@@ -1,30 +1,7 @@
-#Early Bound Generator
+# Early Bound Generator
 This plugin extends and automates the creation of Early Bound Xrm classes.
 
 Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
-
-## PowerShell Command
-If you need to run this as a part of your build, use this PowerShell script:
-```
-param(
-   [string]$crmServerUrl,
-    [string]$targetDir,
-   [string]$toolsDir
-)
-
-$arguments=@("/url:`"$crmServerUrl`"",
-"/namespace:`"Scam.Xrm.EntityWrappers`"",
-"/out:`"$targetDir\CrmServiceContext.cs`"",
-"/servicecontextname:`"CrmServiceContext`"",
-"/codecustomization:`"DLaB.CrmSvcUtilExtensions.Entity.CustomizeCodeDomService,DLaB.CrmSvcUtilExtensions`"",
-"/codegenerationservice:`"DLaB.CrmSvcUtilExtensions.Entity.CustomCodeGenerationService,DLaB.CrmSvcUtilExtensions`"",
-"/codewriterfilter:`"DLaB.CrmSvcUtilExtensions.Entity.CodeWriterFilterService,DLaB.CrmSvcUtilExtensions`"",
-"/namingservice:`"DLaB.CrmSvcUtilExtensions.NamingService,DLaB.CrmSvcUtilExtensions`"",
-"/metadataproviderservice:`"DLaB.CrmSvcUtilExtensions.Entity.MetadataProviderService,DLaB.CrmSvcUtilExtensions`""
-)
-
-Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -ArgumentList $arguments -Wait
-```
 
 ## Early Bound Generator Features:
 
@@ -57,11 +34,11 @@ Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -Argument
 
 ## Main Screen
 
- ![Early Bound Generator Main Screen](https://lh3.googleusercontent.com/9BLj-FifQ1DadF1nSLqXOHyqaunF_ZZRTFL3e8Q5gAVnb8Isk9tHmtKP-W_ILwC5-EnUhuz32jbtwP2x7r7y=w1920-h949-rw)
+ ![Early Bound Generator Main Screen](https://lh6.googleusercontent.com/vghKeiR2ucmAUm2UVDatzrMgSlUL1oy6s_vtCxtwqi5BH21v3uOTmGFMaYanpEPvTfGU_0nVHybdIxq89GD2=w1920-h888-rw)
 
 ## Configuration Options:
 
-**Main Settings Section**
+**Global Settings Section**
 * Include Command Line In Output
  * Specifies whether to include the command line in the early bound class used to generate it
  * If Create One File Per Action/Entity/Option Set is selected, the command line will only be added to a single file.  This prevents all files from being updated if you switch environments for each release.  The single file for each file generation type is the Service Context for Entities, actions.cs for Actions, and OptionSets.cs for OptionSets
@@ -74,7 +51,7 @@ Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -Argument
 * Create All Button
  * This will generate Entities, OptionSets and Actions.  (Actions will only get generated if the connected version of CRM supports it) 
 
-**Entities Tab**
+**Entities Section**
 * Enum Mappings
  * Manually specifies an enum mapping for an OptionSetValue Property on an entity
 * Entities To Skip
@@ -96,7 +73,7 @@ Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -Argument
 * Use the Xrm Client
  * Allows for using the Microsoft.Xrm.Client.CrmOrganizationServiceContext instead of using the OrganizationServiceContext for the base class of the ServiceContext.  This could cause an issue if referenced from plugins and workflows.
 
-**Option Sets Tab**
+**Option Sets Section**
 * OptionSets To Skip
  * Allows for the ability to specify OptionSets to not generate
 * Create One File Per Option Set
@@ -104,21 +81,8 @@ Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -Argument
 * Prefix For Invalid Names
  * Specifies the prefix that should be used when an Option Set's enum value would result in an invalid C# Enum value, i.e. "1st". -> "_1st"
 
-**Actions Tab**
+**Actions Section**
 * Actions To Skip
  * Allows for the ability to specify Actions to not generate
 * Create One File Per Action
  * Specifies that each Action will be created in it's own file
-
-## Settings Path - INFO HERE FOR SAVING SETTINGS FOR LATER USE
-If you want to save your settings., i.e. filtered setting for example.  Do the following:
-1) Set all your settings.
-2) Navigate to the location in Settings Path.
-3) Copy the .xml (DLaB.EarlyBoundGenerator.DefaultSettings.xml) file from this location to the location you want to back it up to.  For instance TFS.
-
-### Why would we want to do this?  
-If you are on a development team it will speed up development by not needing to set these values every time you need to generate an updated early bound entity classes.  Also if you filter out the same entities for each of your deployments (i.e. different clients).  You can use the same settings .xml, so you don't have to redo the "Entities To Skip" and setup all the settings. Also you can create a template as a starting point when settings up a new client.  This greatly speeds things up.
-To apply your saved settings do this:
-1) Navigate to your saved settings .xml.
-2) Copy it to %appdata%\Roaming\MscrmTools\XrmToolBox\Settings\ 
--OR- Change settings path to point to the settings .xml file you have saved.
