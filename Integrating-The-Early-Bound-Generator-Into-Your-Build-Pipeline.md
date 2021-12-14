@@ -54,7 +54,7 @@ Start-Process -FilePath "crmsvcutil.exe" -WorkingDirectory "$toolsDir" -Argument
 2. Add the EBG DevOps Tools tasks to your pipeline.
     1. Add the **EBG DevOps Tool Installer** task to your pipeline first.
         1. This task is a pre-requisite to the **Early Bound Generator** task as it sets the required versions of the dependencies.
-        2. Optionally override the version of [DLaB.Xrm.EarlyBoundGenerator.Api](https://www.nuget.org/packages/DLaB.Xrm.EarlyBoundGenerator.Api/) (1.2021.6.14) to match the **Early Bound Generator Version** from your **DLaB.EarlyBoundGenerator.Settings.xml** file. Alternatively, you may specify **latest** to use the latest version.
+        2. Optionally override the version of [DLaB.Xrm.EarlyBoundGenerator.Api](https://www.nuget.org/packages/DLaB.Xrm.EarlyBoundGenerator.Api/) (1.2021.12.12) to match the **Early Bound Generator Version** from your **DLaB.EarlyBoundGenerator.Settings.xml** file. Alternatively, you may specify **latest** to use the latest version.
     2. Add the **Early Bound Generator** task to your pipeline.
         1. This task performs the generation of the Early Bound XRM Classes (Actions, Entities and Option Sets) by invoking **CrmSvcUtil.exe** via **DLaB.Xrm.EarlyBoundGenerator.Api**.
         2. The **Connection String** must follow the conventions outlined in the Microsoft Dataverse [documentation](https://docs.microsoft.com/en-us/powerapps/developer/data-platform/xrm-tooling/use-connection-strings-xrm-tooling-connect#connection-string-parameters).
