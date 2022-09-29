@@ -1,6 +1,6 @@
 # Attribute Manager
 
-Attribute Manager is an installable tool to be used within XrmToolBox, which allow the addition, editing and deletion of attributes, including renaming and changing the type of an attribute.
+Attribute Manager is an installable tool to be used within XrmToolBox, which enable for addition, editing and deletion of attributes, including renaming and changing the type of an attribute.
 
 It has replaced the plugin [Local to Global Option Set Converter](https://xrmoptionsetconverter.codeplex.com/) many years ago. _Plugins are now called tools in XrmToolBox._
 
