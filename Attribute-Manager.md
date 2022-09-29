@@ -1,6 +1,6 @@
 # Attribute Manager
 
-Allows the addition/editing of attributes, including renaming and changing the type of an attribute. This has been replaced the old [Local to Global Option Set Converter](https://xrmoptionsetconverter.codeplex.com/)
+Allows the addition/editing of attributes, including renaming and changing the type of an attribute. This has replaced [Local to Global Option Set Converter](https://xrmoptionsetconverter.codeplex.com/) many years ago.
 
 ## Example Videos
 
@@ -22,9 +22,9 @@ Denmark, 208
 
 Each time a value is found in the text field, it will search for the value in the mapping file, and use the corresponding mapped value in stead.
 
-## Note regarding step Remove Existing Attribute
+## Remove Existing Attribute
 
-When an existing attribute is to be removed in CRM, the corresponding column will also be removed in the database. If the column is referenced in any database-views or -indexes, you will have to manually "temporarily remove" the column from these views and indexes. You can locate these references called Enforced Dependencies using MSSMS > Server > Database > Table > View Dependencies on the base-table owned by CRM or a custom SQL-script to locate the relevant views and indexes and take action on this (in the example `dbo.tc_myentityBase`).
+When an existing attribute is to be removed in CRM, the corresponding column will also be removed in the database. If the column is referenced in any database-views, -indexes or the like, you will have to manually "temporarily remove" the column from these views and indexes. You can locate these references called Enforced Dependencies using MSSMS > Server > Database > Tables > Table > View Dependencies on the base-table owned by CRM or a custom SQL-script to locate the relevant views and indexes and take action on this (in the example `dbo.tc_myentityBase`).
 
 I have used the SQL-script below to locate the Enforced Dependencies by column. Unfortunately the script does not list relevant indexes - you have to find them on your own (or alter the script). Also the script will include the "public" view (in the example named `dbo.tc_myentity`) where the column `nc_type` should NOT be temporarily removed.
 
@@ -97,3 +97,5 @@ ORDER BY
     USAGE_OBJECTTYPE,
     USAGE_OBJECT
 ```
+
+I removed the column temporarily by using MSSQL > Server > Database > Tables > Table > Script Table as > ALTER As, commenting out the relevant column and execute the query. Then, after converting the attribute, I reverse it by uncommenting the column in the ALTER-scripts related to the affected objects.
