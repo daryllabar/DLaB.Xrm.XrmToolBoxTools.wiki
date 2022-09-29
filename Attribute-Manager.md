@@ -1,23 +1,99 @@
 # Attribute Manager
 
-Allows the addition/editing of attributes, including renaming and changing Attribute Types. This will eventually replace the [Local to Global Option Set Converter](https://xrmoptionsetconverter.codeplex.com/)
+Allows the addition/editing of attributes, including renaming and changing the type of an attribute. This has been replaced the old [Local to Global Option Set Converter](https://xrmoptionsetconverter.codeplex.com/)
 
 ## Example Videos
 
-* [Convert a text field to a global option set](https://youtu.be/OegYC4Hwm4I) - Shows how to convert a text field to a global option set, as well as a walk through of installing the Attribute Manager, and how some of the settings work.
-* [Convert a local option set to a global](https://youtu.be/NgyvtpBrY0Q) - Shows how to convert a Local Option Set to a Global Option Set.  Also shows how to handle any errors that occur while the tool is running.
+* [Convert a text field to a Global Option Set](https://youtu.be/OegYC4Hwm4I) Shows how to convert a Text field to a Global Option Set, as well as a walk-through of installing the Attribute Manager, and how some of the settings work.
+* [Convert a Local Option Set to a Global Option Set](https://youtu.be/NgyvtpBrY0Q) Shows how to convert a Local Option Set to a Global Option Set. Also shows how to handle any errors that occur while the tool is running.
 
-## Mapping Values
+## Mapping original values to new values
 
-Automatic the Attribute Manager will attempting to cast the current value type to the new value.  So if the current type was an int, and you've changed it to a money, or option set, or decimal, no problems!  It should just work!  If your current value is a text value for Countries lets say, and you're trying to convert it to an option set, it doesn't know how to cast it from a string to an option set since "Canada" is not a number.  Here is where the mapping file can help!  It is pretty simple, it should be a comma delimited file with the current value, comma, then the new value.
+Attribute Manager offers functionality to convert the current value stored in one type to a new value and possibly also in another type, using a mapping file created by you.
 
-So in the example case of Countries:
+Example: The current value stores the name of a country in an attribute of type Text and you would like to use an Option Set, the text value can not be directly converted/cast to an option in an Option Set. With a mapping file, you can instruct Attribute Manager to map eg. text "Canada" to an option with value 124 (inspired by [ISO 3166-1 Country Codes](https://en.wikipedia.org/wiki/List_of_ISO_3166_country_codes)) and so on.
+
+The Mapping File should have format as below:
 
 ```
-Canada, 1
-United States, 2
-USA, 2
-US, 2
+Canada, 124
+Denmark, 208
 ```
 
-Each time a value is found in the text field, it will search for the value in the mapping file, and use that value in stead.
+Each time a value is found in the text field, it will search for the value in the mapping file, and use the corresponding mapped value in stead.
+
+## Note regarding step Remove Existing Attribute
+
+When an existing attribute is to be removed in CRM, the corresponding column will also be removed in the database. If the column is referenced in any database-views or -indexes, you will have to manually "temporarily remove" the column from these views and indexes. You can locate these references called Enforced Dependencies using MSSMS > Server > Database > Table > View Dependencies on the base-table owned by CRM or a custom SQL-script to locate the relevant views and indexes and take action on this (in the example `dbo.tc_myentityBase`).
+
+I have used the SQL-script below to locate the Enforced Dependencies by column. Unfortunately the script does not list relevant indexes - you have to find them on your own (or alter the script). Also the script will include the "public" view (in the example named `dbo.tc_myentity`) where the column `nc_type` should NOT be temporarily removed.
+
+```SQL
+DECLARE @SchemaName sysname = 'dbo';
+DECLARE @TableName sysname  = 'tc_myentityBase';
+DECLARE @ColumnName sysname = 'tc_type';
+
+SELECT
+    @SchemaName + '.' + @TableName                                      AS [USED_OBJECT],
+    @ColumnName                                                         AS [COLUMN],
+    referencing.referencing_schema_name + '.' + referencing_entity_name AS USAGE_OBJECT,
+    CASE so.type
+        WHEN 'C' THEN 'CHECK constraint'
+        WHEN 'D' THEN 'Default'
+        WHEN 'F' THEN 'FOREIGN KEY'
+        WHEN 'FN' THEN 'Scalar function' 
+        WHEN 'IF' THEN 'In-lined table-function'
+        WHEN 'K' THEN 'PRIMARY KEY'
+        WHEN 'L' THEN 'Log'
+        WHEN 'P' THEN 'Stored procedure'
+        WHEN 'R' THEN 'Rule'
+        WHEN 'RF' THEN 'Replication filter stored procedure'
+        WHEN 'S' THEN 'System table'
+        WHEN 'SP' THEN 'Security policy'
+        WHEN 'TF' THEN 'Table function'
+        WHEN 'TR' THEN 'Trigger'
+        WHEN 'U' THEN 'User table' 
+        WHEN 'V' THEN 'View' 
+        WHEN 'X' THEN 'Extended stored procedure'
+    END                                             AS USAGE_OBJECTTYPE,
+    so.[type]                                       AS USAGE_OBJECTTYPEID
+FROM sys.dm_sql_referencing_entities
+    (
+        @SchemaName + '.' + @TableName,
+        'object'
+    ) referencing
+    INNER JOIN sys.objects so 
+        ON referencing.referencing_id = so.object_id
+WHERE
+    EXISTS
+    (
+        SELECT
+            *
+        FROM
+            sys.dm_sql_referenced_entities
+            (
+                referencing_schema_name + '.' + referencing_entity_name,
+                'object'
+            ) referenced
+        WHERE
+            referenced_entity_name = @TableName
+            AND 
+            (
+                referenced.referenced_minor_name LIKE @ColumnName   
+                -- referenced_minor_name is sometimes NULL
+                -- therefore add below condition (can introduce False Positives)
+                OR
+                (
+                    referenced.referenced_minor_name IS NULL 
+                    AND 
+                    OBJECT_DEFINITION
+                    (
+                         OBJECT_ID(referencing_schema_name + '.' + referencing_entity_name)
+                    ) LIKE '%' + @ColumnName + '%'
+                )
+            )
+    )
+ORDER BY
+    USAGE_OBJECTTYPE,
+    USAGE_OBJECT
+```
