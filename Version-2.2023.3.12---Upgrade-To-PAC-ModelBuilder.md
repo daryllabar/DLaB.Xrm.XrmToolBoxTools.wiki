@@ -13,6 +13,7 @@ This is the largest single change ever made in the history of the Early Bound Ge
    2. **Split of Files** - The PAC ModelBuilder splits files by default, and provides no OOB method for generating the actions.cs, optionsets.cs and entities.cs files that we are used to.  
    3. **Extra Files** - The PAC ModelBuilder will also generate the DataContext file and the EntityOptionSetEnum class as seperate files in the output directory.
    4. **Messages** - The PAC ModelBuilder combines Request and Response classes into a single file.
+   5. **Suppress INotify Pattern** - The PAC ModelBuilder provides an option to remove this pattern.  It should result in faster attribute access and smaller code files if the INotifyPattern isn't needed.
 4. Actions are now Messages
    1. Microsoft switched to using "Message" rather than "Action", so it would be applicable to both custom actions, and APIs.  EBG-v2 has adopted this as well and has updated references from "Action" to "Message".
 
@@ -22,3 +23,5 @@ This is the largest single change ever made in the history of the Early Bound Ge
    1. Although the XrmToolBox works with both on-prem and on-line Dataverse, the PAC CLI only works with on-online.  This means if you are on prem and need to generate the entities via command line (like in a build pipeline) you will either have to stay on the EBGv1 or you will have to use the EarlyBoundGenerator.API nuget package to create your own exe that creates an IOrganizationService and calls the ProcessModelInvoker.
 2. Add New Files to Project
    1. It is recommended that the setting "_1 - Global - Add New Files to Project_" is enabled to simplify the transition from EBGv1 to EBGv2
+3. Suppress INotify Pattern
+   1. It is recommended that the setting "_2 - Entities Generate INotify Pattern_" is enabled if notification of attributes changing is not needed.  It should result in faster attribute access and smaller code files if the INotifyPattern isn't needed.
