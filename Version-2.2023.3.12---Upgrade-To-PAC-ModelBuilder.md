@@ -12,6 +12,7 @@ This is the largest single change ever made in the history of the Early Bound Ge
    1. **Local Options Sets** - The PAC ModelBuilder generates local option sets in the same files as the entity class, but the CrmSvcUtil created these option sets in separate files.  The setting "4 - Option Sets - Cleanup CrmSvcUtil Local Option Sets" was created to look for these files and delete them from the disk.  After the upgrade, this should be disabled.  It is recommended to enable "1 - Global - Add New Files To Project" as well to cleanup the files from the project.
    2. **Split of Files** - The PAC ModelBuilder splits files by default, and provides no OOB method for generating the actions.cs, optionsets.cs and entities.cs files that we are used to.  
    3. **Extra Files** - The PAC ModelBuilder will also generate the DataContext file and the EntityOptionSetEnum class as seperate files in the output directory.
+   4. **Messages** - The PAC ModelBuilder combines Request and Response classes into a single file.
 4. Actions are now Messages
    1. Microsoft switched to using "Message" rather than "Action", so it would be applicable to both custom actions, and APIs.  EBG-v2 has adopted this as well and has updated references from "Action" to "Message".
 
