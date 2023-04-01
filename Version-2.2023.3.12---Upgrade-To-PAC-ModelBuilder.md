@@ -25,3 +25,5 @@ This is the largest single change ever made in the history of the Early Bound Ge
    1. It is recommended that the setting "_1 - Global - Add New Files to Project_" is enabled to simplify the transition from EBGv1 to EBGv2
 3. Suppress INotify Pattern
    1. It is recommended that the setting "_2 - Entities Generate INotify Pattern_" is enabled if notification of attributes changing is not needed.  It should result in faster attribute access and smaller code files if the INotifyPattern isn't needed.
+4. Microsoft.Xrm.Client
+   1. Microsoft.Xrm.Client has not been maintained since 2017 and is not included with the PAC Model Builder.  As such, this will not be supported.
