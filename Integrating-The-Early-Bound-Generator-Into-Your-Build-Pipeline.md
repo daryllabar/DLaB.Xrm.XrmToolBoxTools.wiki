@@ -5,6 +5,7 @@
 4. Create an AUTH in the PAC if it doesn't already exist (Example using App/Secret: _PAC auth create --name {NAME} --tenant {TENENT_ID} --applicationId {APP_ID} --clientSecret {APP_SECRET} --url https://{ORG_URL_NAME}.crm.dynamics.com/_)
 5. Run the command line of the tool the Early Bound Generator spits out (_PAC modelbuilder build --outdirectory {OUTPUT_DIRECTORY} --settingsTemplateFile {PATH_TO_builderSettings.json}_)
 
+# Early Bound Generator V1
 **Please note** Everything below this line was written for the CrmSvcUtil version of the Early Bound Generator (EBG V1)  This may not apply to the PAC Modelbuilder version
 
 ***
