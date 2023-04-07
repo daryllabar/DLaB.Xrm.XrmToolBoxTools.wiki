@@ -1,3 +1,14 @@
+# Running Via the Command Line PAC
+1. Copy the contents of the DLaB.EarlyBoundGeneratorV2 in the XrmToolBox Plugins directory (Default: _C:\Users\{UserName}\AppData\Roaming\MscrmTools\XrmToolBox\Plugins\DLaB.EarlyBoundGeneratorV2_)
+2. Paste the entire directory into the latest version of PAC Tools directory (C:\Users\{UserName}\AppData\Local\Microsoft\PowerAppsCli\Microsoft.PowerApps.CLI.X.X.X\tools).  This will end up with a _\tools\DLaB.EarlyBoundGeneratorV2_ directory in the PAC directory.
+3. Move the DLaB.ModelBuilderExtensions.dll up a directory from the _\tools\DLaB.EarlyBoundGeneratorV2_ directory to the _tools_ directory 
+4. Create an AUTH in the PAC if it doesn't already exist (Example using App/Secret: _PAC auth create --name {NAME} --tenant {TENENT_ID} --applicationId {APP_ID} --clientSecret {APP_SECRET} --url https://{ORG_URL_NAME}.crm.dynamics.com/_)
+5. Run the command line of the tool the Early Bound Generator spits out (_PAC modelbuilder build --outdirectory {OUTPUT_DIRECTORY} --settingsTemplateFile {PATH_TO_builderSettings.json}_)
+
+**Please note** Everything below this line was written for the CrmSvcUtil version of the Early Bound Generator (EBG V1)  This may not apply to the PAC Modelbuilder version
+
+***
+
 # Build Pipeline Integration
 
 ## Key Pieces 
