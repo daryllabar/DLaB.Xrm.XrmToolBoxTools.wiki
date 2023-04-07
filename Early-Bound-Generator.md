@@ -34,7 +34,7 @@ Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
 
 ## Main Screen
 
- ![Early Bound Generator Main Screen](https://lh6.googleusercontent.com/vghKeiR2ucmAUm2UVDatzrMgSlUL1oy6s_vtCxtwqi5BH21v3uOTmGFMaYanpEPvTfGU_0nVHybdIxq89GD2=w1920-h888-rw)
+![](https://raw.githubusercontent.com/daryllabar/DLaB.Xrm.XrmToolBoxTools/master/Images/MainScreen.png)
 
 ## Configuration Options:
 
