@@ -1,5 +1,6 @@
 [Home](https://github.com/daryllabar/DLaB.Xrm.XrmToolBoxTools/wiki)
 * [Attribute Manager](Attribute-Manager)
 * [Early Bound Generator](Early-Bound-Generator)
-    * [V2 Upgrade](Version-2.2023.4.3-Upgrade-To-PAC-ModelBuilder)
+    * [Camel Casing Names](Camel-Casing-Names)
     * [Pipeline Integration](Integrating-The-Early-Bound-Generator-Into-Your-Build-Pipeline)
+    * [V2 Upgrade](Version-2.2023.4.3-Upgrade-To-PAC-ModelBuilder)
