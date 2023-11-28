@@ -2,6 +2,6 @@
 * [Attribute Manager](Attribute-Manager)
 * [Early Bound Generator](Early-Bound-Generator)
     * [Camel Casing Names](EBG-‐-Camel-Casing-Names)
-    * [Pipeline Integration](EBG---Integrating-The-Early-Bound-Generator-Into-Your-Build-Pipeline)
+    * [Pipeline Integration](EBG-‐-Integrating-The-Early-Bound-Generator-Into-Your-Build-Pipeline)
     * [Submitting Metadata For Debugging](EBG---Submitting-Metadata-For-Debugging)
     * [V2 Upgrade](EBG---Version-2.2023.4.3-Upgrade-To-PAC-ModelBuilder)
