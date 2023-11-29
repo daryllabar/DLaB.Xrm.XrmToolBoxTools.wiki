@@ -7,7 +7,10 @@ Sometimes in order to effectively troubleshoot issues with the code generation, 
 
 3. Generate the early bound classes
 
-4. Zip the generated metadata.xml file (this is by default, located in the folder of the XrmToolBox exe, but you can look for the following message in the outlook text ([**** Writing Metadata to File C:\YourPath\metadata.xml ****], the Settings Xml file (In the Settings Path: box), and the Builder Settings Json file (which is relative to the Settings xml path).
+4. Zip following files into a zip file:
+    1. The generated metadata.xml file (this is by default, located in the folder of the XrmToolBox exe, but you can look for the following message in the outlook text ([**** Writing Metadata to File C:\YourPath\metadata.xml ****]
+    2. The Settings Xml file (In the Settings Path: box)
+    3. The Builder Settings Json file (which is relative to the Settings xml path).
 ![image](https://github.com/daryllabar/DLaB.Xrm.XrmToolBoxTools/assets/9728423/73cdd53a-04c0-4ad2-8649-5b097e8a71b1)
 
 5. Revert the Serialize Metadata flag back to false.
