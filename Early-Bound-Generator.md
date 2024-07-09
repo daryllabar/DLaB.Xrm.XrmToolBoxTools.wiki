@@ -1,7 +1,7 @@
 # Early Bound Generator
 This plugin extends and automates the creation of Early Bound Xrm classes.
 
-Looking for a walk though??? [Checkout the video](http://youtu.be/p_rSBhIzE7Q)!
+Looking for a walk though??? [Checkout the video](https://www.youtube.com/watch?v=imgpdO_MWdE)! (Or for nostalgia, the [old one](http://youtu.be/p_rSBhIzE7Q))
 
 ## Early Bound Generator Features:
 
